@@ -1,9 +1,8 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>poll</title>
+  <title>cts meetings</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -202,6 +201,35 @@
       color: #f8f9fb;
     }
 
+    .other-input {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 3px;
+      color: #f8f9fb;
+      font-family: monospace, monospace;
+      font-size: 14px;
+      padding: 10px 16px;
+      width: 100%;
+      outline: none;
+      caret-color: #f8f9fb;
+      resize: vertical;
+      min-height: 72px;
+      transition: border-color 0.15s;
+      display: none;
+    }
+
+    .other-input.visible {
+      display: block;
+    }
+
+    .other-input:focus {
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    .other-input::placeholder {
+      color: rgba(255,255,255,0.2);
+    }
+
     .submit-wrap {
       display: flex;
       flex-direction: column;
@@ -250,22 +278,18 @@
       font-weight: normal;
     }
 
-    .results-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .results-section {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 32px;
+      width: 100%;
     }
 
-    .results-list li {
-      color: rgba(255,255,255,0.7);
-    }
-
-    .results-list li::before {
-      content: "  > ";
-      color: rgba(255,255,255,0.3);
+    .results-question {
+      color: rgba(255,255,255,0.4);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      margin: 0 0 12px 0;
     }
 
     /* ── HISTOGRAM ── */
@@ -294,10 +318,7 @@
     <!-- ── SCREEN 1: INFO ── -->
     <div class="screen active" id="screen-info">
       <div class="info-block">
-        <p>//Placeholder </p>
-        <p></p>
-        <p></p>
-        <p>placeholder//</p>
+        <p>please use this form to help us shape the future of cts meetings!</p>
       </div>
 
       <div class="ascii-btn-wrap">
@@ -325,38 +346,98 @@
 
       <div class="divider"></div>
 
-      <p class="question-text">which of these days works best for you?<br>select all that apply.</p>
+      <p class="question-text">which days of the week are you usually most available?</p>
 
-      <div class="options-grid" id="options-grid">
-        <button class="option-btn" data-value="13th April" onclick="toggleOption(this)">
+      <div class="options-grid" id="days-grid">
+        <button class="option-btn" data-group="days" data-value="monday" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>monday</span>
+        </button>
+        <button class="option-btn" data-group="days" data-value="tuesday" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>tuesday</span>
+        </button>
+        <button class="option-btn" data-group="days" data-value="wednesday" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>wednesday</span>
+        </button>
+        <button class="option-btn" data-group="days" data-value="thursday" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>thursday</span>
+        </button>
+        <button class="option-btn" data-group="days" data-value="friday" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>friday</span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="question-text">are you available:</p>
+
+      <div class="options-grid" id="dates-grid">
+        <button class="option-btn" data-group="dates" data-value="13th April" onclick="toggleOption(this)">
           <span class="option-check">[ ]</span>
           <span>13th April</span>
         </button>
-        <button class="option-btn" data-value="14th April" onclick="toggleOption(this)">
+        <button class="option-btn" data-group="dates" data-value="14th April" onclick="toggleOption(this)">
           <span class="option-check">[ ]</span>
           <span>14th April</span>
         </button>
-        <button class="option-btn" data-value="15th April" onclick="toggleOption(this)">
+        <button class="option-btn" data-group="dates" data-value="15th April" onclick="toggleOption(this)">
           <span class="option-check">[ ]</span>
           <span>15th April</span>
         </button>
-        <button class="option-btn" data-value="16th April" onclick="toggleOption(this)">
+        <button class="option-btn" data-group="dates" data-value="16th April" onclick="toggleOption(this)">
           <span class="option-check">[ ]</span>
           <span>16th April</span>
         </button>
-        <button class="option-btn" data-value="17th April" onclick="toggleOption(this)">
+        <button class="option-btn" data-group="dates" data-value="17th April" onclick="toggleOption(this)">
           <span class="option-check">[ ]</span>
           <span>17th April</span>
         </button>
       </div>
 
+      <div class="divider"></div>
+
+      <p class="question-text">what would you most like from future play//techs?</p>
+
+      <div class="options-grid" id="interests-grid">
+        <button class="option-btn" data-group="interests" data-value="workshops" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>workshops</span>
+        </button>
+        <button class="option-btn" data-group="interests" data-value="to attend events" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>to attend events</span>
+        </button>
+        <button class="option-btn" data-group="interests" data-value="to display your own work" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>to display your own work</span>
+        </button>
+        <button class="option-btn" data-group="interests" data-value="to collaborate on projects" onclick="toggleOption(this)">
+          <span class="option-check">[ ]</span>
+          <span>to collaborate on projects</span>
+        </button>
+        <button class="option-btn" data-group="interests" data-value="other" id="btn-other" onclick="toggleOption(this); toggleOther(this)">
+          <span class="option-check">[ ]</span>
+          <span>other (enter suggestions below)</span>
+        </button>
+        <textarea
+          class="other-input"
+          id="other-input"
+          placeholder="your suggestions..."
+          spellcheck="false"
+        ></textarea>
+      </div>
+
       <div class="submit-wrap">
-        <button class="submit-ascii-btn" id="btn-submit" disabled onclick="submit()">
+        <button class="submit-ascii-btn" id="btn-submit" disabled onclick="submitForm()">
           <span class="ascii-btn-top">+--------+</span>
           <span class="ascii-btn-mid">| SUBMIT   |</span>
           <span class="ascii-btn-bot">+--------+</span>
         </button>
-        <span class="hint" id="submit-hint">enter your name and select at least one option</span>
+        <span class="hint" id="submit-hint">enter your name to continue</span>
       </div>
     </div>
 
@@ -368,20 +449,18 @@
   </div>
 
   <script>
-    // ── CONFIG — paste your values from Supabase dashboard ──
+    // ── CONFIG ──
     const SUPABASE_URL  = 'https://pisyuswmbbycbnaubzqz.supabase.co';
     const SUPABASE_ANON = 'sb_publishable_fpdIhyPSH22QveK_8RTOmQ_o6vzOADP';
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
-    const STORAGE_KEY = 'poll_submitted';
+    const STORAGE_KEY = 'poll_submitted_v2';
 
-    // Block re-entry if already submitted on this device
     window.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem(STORAGE_KEY)) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        const done = document.getElementById('screen-done');
-        done.classList.add('active');
+        document.getElementById('screen-done').classList.add('active');
         document.getElementById('done-text').innerHTML =
           '<p>you\'ve already submitted a response from this device.</p>';
       }
@@ -407,42 +486,53 @@
       validate();
     }
 
+    function toggleOther(btn) {
+      const textarea = document.getElementById('other-input');
+      if (btn.classList.contains('selected')) {
+        textarea.classList.add('visible');
+        textarea.focus();
+      } else {
+        textarea.classList.remove('visible');
+        textarea.value = '';
+      }
+    }
+
     function validate() {
       const name = document.getElementById('name-input').value.trim();
-      const selected = document.querySelectorAll('.option-btn.selected');
       const btn = document.getElementById('btn-submit');
       const hint = document.getElementById('submit-hint');
 
-      const ok = name.length > 0 && selected.length > 0;
-      btn.disabled = !ok;
-
-      if (!name.length && !selected.length) {
-        hint.textContent = 'enter your name and select at least one option';
-      } else if (!name.length) {
-        hint.textContent = 'enter your name to continue';
-      } else if (!selected.length) {
-        hint.textContent = 'select at least one option';
-      } else {
-        hint.textContent = '';
-      }
+      btn.disabled = name.length === 0;
+      hint.textContent = name.length === 0 ? 'enter your name to continue' : '';
     }
 
     document.getElementById('name-input').addEventListener('input', validate);
 
-    async function submit() {
+    async function submitForm() {
       const btn = document.getElementById('btn-submit');
       const hint = document.getElementById('submit-hint');
       btn.disabled = true;
       hint.textContent = 'sending...';
 
       const name = document.getElementById('name-input').value.trim();
-      const selected = Array.from(document.querySelectorAll('.option-btn.selected'))
-        .map(b => b.dataset.value);
 
-      const { error } = await db.from('responses').insert({ name, selections: selected });
+      const days = Array.from(document.querySelectorAll('[data-group="days"].selected'))
+        .map(b => b.dataset.value);
+      const dates = Array.from(document.querySelectorAll('[data-group="dates"].selected'))
+        .map(b => b.dataset.value);
+      const interests = Array.from(document.querySelectorAll('[data-group="interests"].selected'))
+        .map(b => b.dataset.value);
+      const suggestions = document.getElementById('other-input').value.trim();
+
+      const { error } = await db.from('responses').insert({
+        name,
+        days,
+        dates,
+        interests,
+        suggestions: suggestions || null,
+      });
 
       if (error) {
-        // Surface DB-level rate limit errors clearly
         const msg = error.message || '';
         if (msg.includes('rate_limit')) {
           hint.textContent = 'too many submissions from this device. please wait a moment.';
@@ -453,51 +543,68 @@
         return;
       }
 
-      // Mark this device as done
       localStorage.setItem(STORAGE_KEY, '1');
 
       goTo('screen-done');
       document.getElementById('done-text').innerHTML =
-        `<p>thank you, <strong>${name}</strong>.</p><p style="color:rgba(255,255,255,0.3)">loading results...</p>`;
+        `<p>thank you, <strong>${name}</strong>. your response has been recorded.</p><p style="color:rgba(255,255,255,0.3)">loading results...</p>`;
 
-      await renderResults(selected);
+      await renderResults({ days, dates, interests });
     }
 
-    async function renderResults(yourSelections) {
-      const { data, error } = await db.rpc('get_results');
-
+    async function renderResults(yours) {
+      const { data, error } = await db.from('responses').select('days, dates, interests');
       const doneDiv = document.getElementById('done-text');
+
+      if (error) console.error('results fetch error:', error);
 
       if (error || !data || data.length === 0) {
         doneDiv.innerHTML = `<p>thank you. your response has been recorded.</p>`;
         return;
       }
 
-      // All known options in fixed order so unvoted ones still show
-      const ALL_OPTIONS = ['13th April', '14th April', '15th April', '16th April', '17th April'];
-      const counts = Object.fromEntries(ALL_OPTIONS.map(o => [o, 0]));
-      data.forEach(row => { counts[row.option] = Number(row.count); });
+      const total = data.length;
 
-      const maxCount = Math.max(...Object.values(counts), 1);
-      const BAR_WIDTH = 20;
-      const name = document.getElementById('name-input').value.trim();
-      const total = data.reduce((s, r) => s + Number(r.count), 0);
+      function buildHistogram(allOptions, field, yoursArr) {
+        const counts = Object.fromEntries(allOptions.map(o => [o, 0]));
+        data.forEach(row => {
+          (row[field] || []).forEach(v => { if (counts[v] !== undefined) counts[v]++; });
+        });
+        const maxCount = Math.max(...Object.values(counts), 1);
+        const BAR_WIDTH = 20;
+        return allOptions.map(opt => {
+          const n = counts[opt];
+          const filled = Math.round((n / maxCount) * BAR_WIDTH);
+          const bar = '█'.repeat(filled) + '░'.repeat(BAR_WIDTH - filled);
+          const yours = yoursArr.includes(opt) ? ' ◀' : '';
+          const label = opt.padEnd(14);
+          const numStr = String(n).padStart(3);
+          const cls = yoursArr.includes(opt) ? 'hist-row hist-yours' : 'hist-row';
+          return `<span class="${cls}">${label}  ${bar}  ${numStr}${yours}</span>`;
+        }).join('\n');
+      }
 
-      const rows = ALL_OPTIONS.map(opt => {
-        const n = counts[opt];
-        const filled = Math.round((n / maxCount) * BAR_WIDTH);
-        const empty  = BAR_WIDTH - filled;
-        const bar    = '█'.repeat(filled) + '░'.repeat(empty);
-        const yours  = yourSelections.includes(opt) ? ' ◀' : '';
-        const label  = opt.padEnd(12);
-        const numStr = String(n).padStart(3);
-        return `<span class="hist-row${yourSelections.includes(opt) ? ' hist-yours' : ''}">${label}  ${bar}  ${numStr}${yours}</span>`;
-      });
+      const ALL_DAYS      = ['monday','tuesday','wednesday','thursday','friday'];
+      const ALL_DATES     = ['13th April','14th April','15th April','16th April','17th April'];
+      const ALL_INTERESTS = ['workshops','events','display work','collab','other'];
 
       doneDiv.innerHTML = `
-        <p>thank you, <strong>${name}</strong>. your response has been recorded.</p>
-        <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:16px">${total} response${total !== 1 ? 's' : ''} total</p>
-        <pre class="histogram">${rows.join('\n')}</pre>
+        <p>thank you, <strong>${document.getElementById('name-input').value.trim()}</strong>. your response has been recorded.</p>
+        <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px">${total} response${total !== 1 ? 's' : ''} total</p>
+        <div class="results-section">
+          <div>
+            <p class="results-question">DAYS USUALLY AVAILABLE</p>
+            <pre class="histogram">${buildHistogram(ALL_DAYS, 'days', yours.days)}</pre>
+          </div>
+          <div>
+            <p class="results-question">APRIL AVAILABILITY</p>
+            <pre class="histogram">${buildHistogram(ALL_DATES, 'dates', yours.dates)}</pre>
+          </div>
+          <div>
+            <p class="results-question">INTERESTS</p>
+            <pre class="histogram">${buildHistogram(ALL_INTERESTS, 'interests', yours.interests)}</pre>
+          </div>
+        </div>
       `;
     }
   </script>
